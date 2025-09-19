@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Entering Zypher</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        body {
+
+            font-family: 'Inter', sans-serif;
+
+            overflow: hidden;
+
+            background-color: #000;
+
+        }
+
+        .font-orbitron {
+
+            font-family: 'Orbitron', sans-serif;
+
+        }
+
+
+
+        /* Animated Starfield Background */
+
+        .starfield {
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background: #000 url('https://www.transparenttextures.com/patterns/stardust.png');
+
+            animation: move-stars 50s linear infinite;
+
+        }
+
+
+
+        @keyframes move-stars {
+
+            from { background-position: 0 0; }
+
+            to { background-position: 0 1000px; }
+
+        }
+
+        
+
+        /* Three layers of stars for parallax effect */
+
+        .stars {
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            right: 0;
+
+            bottom: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            display: block;
+
+        }
+
+        .stars::after {
+
+            content: "";
+
+            position: absolute;
+
+            top: 2000px;
+
+            width: 1px;
+
+            height: 1px;
+
+            background: transparent;
+
+            box-shadow: 788px -1094px #FFF, 153px -1952px #FFF, 1856px -417px #FFF, 142px -407px #FFF, 535px -1612px #FFF, 1450px -481px #FFF, 1417px -804px #FFF, 100px -1079px #FFF, 1113px -1568px #FFF, 1334px -864px #FFF, 1221px -173px #FFF, 1888px -1820px #FFF, 1433px -1810px #FFF, 1400px -944px #FFF, 1223px -1101px #FFF, 32px -809px #FFF, 1109px -761px #FFF, 1324px -838px #FFF, 1111px -871px #FFF, 1884px -1002px #FFF;
+
+            animation: star-anim 50s linear infinite;
+
+        }
+
+
+
+        #stars2::after {
+
+            box-shadow: 105px -769px #FFF, 1022px -681px #FFF, 137px -1564px #FFF, 1630px -1840px #FFF, 710px -545px #FFF, 1476px -75px #FFF, 125px -1047px #FFF, 1955px -26px #FFF, 109px -84px #FFF, 762px -485px #FFF, 1279px -1388px #FFF, 1897px -983px #FFF, 1341px -711px #FFF, 1383px -1868px #FFF, 1551px -605px #FFF, 627px -364px #FFF, 149px -790px #FFF, 1029px -1865px #FFF, 936px -396px #FFF, 121px -1826px #FFF;
+
+            animation: star-anim 100s linear infinite;
+
+        }
+
+
+
+        #stars3::after {
+
+            box-shadow: 947px -1888px #FFF, 1812px -674px #FFF, 1811px -1873px #FFF, 342px -666px #FFF, 750px -777px #FFF, 1503px -1744px #FFF, 706px -241px #FFF, 112px -1876px #FFF, 1780px -523px #FFF, 1257px -1885px #FFF, 1175px -109px #FFF, 707px -608px #FFF, 1755px -1368px #FFF, 398px -1900px #FFF, 143px -1813px #FFF, 1100px -1818px #FFF, 1941px -993px #FFF, 1324px -1373px #FFF, 1422px -710px #FFF, 554px -155px #FFF;
+
+            animation: star-anim 150s linear infinite;
+
+        }
+
+
+
+        @keyframes star-anim {
+
+            from { transform: translateY(0px); }
+
+            to { transform: translateY(-2000px); }
+
+        }
+
+
+
+        /* Text fade animation (REMOVED) */
+
+        
+
+        .initial-glow {
+
+            text-shadow: 0 0 4px #fff, 0 0 8px #fff, 0 0 12px rgba(200, 200, 255, 0.8);
+
+        }
+
+
+
+        /* Pulsating glow for the secondary text */
+
+        .glow {
+
+            animation: glow-animation 2s ease-in-out infinite;
+
+            text-shadow: 0 0 5px #4d2670, 0 0 10px #4d2670, 0 0 15px #2c0c4a,
+
+                         1px 1px 1px rgba(255,0,0,0.5), 
+
+                         -1px -1px 1px rgba(0,255,255,0.5); /* Chromatic Aberration */
+
+        }
+
+        @keyframes glow-animation {
+
+            0%, 100% { text-shadow: 0 0 5px #2c0c4a, 0 0 10px #2c0c4a, 0 0 15px #2c0c4a, 1px 1px 1px rgba(255,0,0,0.5), -1px -1px 1px rgba(0,255,255,0.5); }
+
+            50% { text-shadow: 0 0 10px #4d2670, 0 0 20px #4d2670, 0 0 30px #4d2670, 1px 1px 1px rgba(255,0,0,0.8), -1px -1px 1px rgba(0,255,255,0.8); }
+
+        }
+
+
+
+        /* Loading cursor */
+
+        .loading-cursor {
+
+            display: inline-block;
+
+            width: 3px;
+
+            height: 1em;
+
+            margin-left: 10px;
+
+            background-color: #fff;
+
+            animation: blink 1s steps(2, start) infinite;
+
+        }
+
+        @keyframes blink {
+
+            to {
+
+                visibility: hidden;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body class="text-white flex items-center justify-center min-h-screen">
+
+    <div class="starfield">
+
+        <div class="stars" id="stars1"></div>
+
+        <div class="stars" id="stars2"></div>
+
+        <div class="stars" id="stars3"></div>
+
+    </div>
+
+    <!-- Main container for the loading text -->
+
+    <div class="text-center z-10">
+
+        <div id="loading-text-container" class="relative">
+
+            <h1 id="main-text" class="font-orbitron text-3xl md:text-5xl lg:text-6xl font-bold tracking-widest initial-glow">
+
+                <span id="text-content"></span><span id="cursor" class="loading-cursor"></span>
+
+            </h1>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const textContent = document.getElementById('text-content');
+
+            const mainText = document.getElementById('main-text');
+
+            const cursor = document.getElementById('cursor');
+
+
+
+            // --- Text Animation ---
+
+            const phrase1 = "Entering Zephyr...";
+
+            const phrase2 = "5 Days to go...";
+
+            let i = 0;
+
+
+
+            function typeWriter1() {
+
+                if (i < phrase1.length) {
+
+                    textContent.innerHTML += phrase1.charAt(i);
+
+                    i++;
+
+                    setTimeout(typeWriter1, 100);
+
+                } else {
+
+                    // Finished typing phrase 1, wait a bit, then start backspacing
+
+                    setTimeout(backspace, 2000); 
+
+                }
+
+            }
+
+
+
+            function backspace() {
+
+                if (textContent.innerHTML.length > 0) {
+
+                    textContent.innerHTML = textContent.innerHTML.slice(0, -1);
+
+                    setTimeout(backspace, 60);
+
+                } else {
+
+                    // Finished backspacing, immediately start typing phrase 2
+
+                    startTypingPhrase2();
+
+                }
+
+            }
+
+
+
+            function startTypingPhrase2() {
+
+                i = 0; // Reset index for the new phrase
+
+                mainText.classList.remove('initial-glow'); // Change glow style
+
+                mainText.classList.add('glow', 'text-purple-400');
+
+                typeWriter2();
+
+            }
+
+
+
+            function typeWriter2() {
+
+                if (i < phrase2.length) {
+
+                    textContent.innerHTML += phrase2.charAt(i);
+
+                    i++;
+
+                    setTimeout(typeWriter2, 100);
+
+                } else {
+
+                    // Finished typing phrase 2, hide the cursor
+
+                    cursor.style.display = 'none'; 
+
+                }
+
+            }
+
+            
+
+            typeWriter1(); // Start the sequence
+
+        });
+
+    </script>
+
+</body>
+
+</html>
